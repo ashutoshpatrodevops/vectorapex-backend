@@ -1,0 +1,11 @@
+const mongoose = require('mongoose');
+const {Schema} = require("mongoose");
+const OrderSchema = new Schema({
+     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    name:String,
+    qty:Number,
+    price:Number,
+    mode:String
+},{ timestamps: true });
+
+module.exports = mongoose.model("Order",OrderSchema);
