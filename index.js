@@ -18,7 +18,11 @@ mongoose.connect(mongo_url);
 
 
 app.use(bodyparser.json())
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+app.use(cors({ 
+  origin:["http://localhost:5173", "https://vectorapex.vercel.app"],
+  credentials: true 
+}));
+app.set('trust proxy', 1);
 
 // app.get("/addHoldings",async(req,res)=>{
 //     let tempHolding=
