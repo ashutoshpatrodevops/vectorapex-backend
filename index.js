@@ -25,9 +25,16 @@ app.use(cors({
 app.set('trust proxy', 1);
 
 app.use(session({
-  secret: 'ugfjehfejfekjf',
+  secret: process.env.SESSION_SECRET || 'ugfjehfejfekjf',
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  proxy: true, // ADD THIS - Required for Vercel
+  cookie: {
+    secure: process.env.NODE_ENV === 'production', // ADD THIS
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // ADD THIS - Critical for cross-domain
+    maxAge: 24 * 60 * 60 * 1000,
+    httpOnly: true
+  }
 }));
 
 app.use(passport.initialize());
